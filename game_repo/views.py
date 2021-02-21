@@ -6,11 +6,11 @@ from rest_framework import generics
 from .models import Game
 from .serializers import GameSerializer
 
-class ListGame(generics.ListAPIView):
+class ListGame(generics.ListCreateAPIView):
 	queryset = Game.objects.all()
 	serializer_class = GameSerializer
 
-class DetailGame(generics.RetrieveAPIView):
+class DetailGame(generics.RetrieveUpdateDestroyAPIView):
 	queryset = Game.objects.all()
 	serializer_class = GameSerializer
 
